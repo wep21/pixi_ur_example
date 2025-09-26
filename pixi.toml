@@ -1,0 +1,43 @@
+[workspace]
+authors = ["wep21 <daisuke.nishimatsu1021@gmail.com>"]
+channels = ["https://prefix.dev/conda-forge"]
+name = "pixi_ur_example"
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+version = "0.1.0"
+
+[tasks]
+start = "pixi run ros2 launch ur_simulation_gz ur_sim_control.launch.py"
+gz-gui = "pixi run gz sim -g"
+
+[feature.jazzy]
+channels = ["https://prefix.dev/robostack-jazzy"]
+
+[feature.jazzy.dependencies]
+ros-jazzy-ur-robot-driver = "*"
+ros-jazzy-ur-simulation-gz = "*"
+ros-jazzy-ros2launch = "*"
+ros-jazzy-ros2run = "*"
+ros-jazzy-ros2topic = "*"
+filelock = "*"
+ros-jazzy-gz-ros2-control = "*"
+
+[feature.jazzy.activation.env]
+# Required for the RVIZ2 to properly startup on osx
+RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
+GZ_SIM_SYSTEM_PLUGIN_PATH=".pixi/envs/default/lib"
+
+[feature.kilted]
+channels = ["https://prefix.dev/robostack-kilted"]
+
+[feature.kilted.dependencies]
+ros-kilted-ur-robot-driver = "*"
+ros-kilted-ur-simulation-gz = "*"
+ros-kilted-ros2launch = "*"
+ros-kilted-ros2run = "*"
+ros-kilted-ros2topic = "*"
+filelock = "*"
+ros-kilted-gz-ros2-control = "*"
+
+[environments]
+default = { features = ["jazzy"] }
+kilted = { features = ["kilted"] }
